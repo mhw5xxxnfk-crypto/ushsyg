@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<!-- saved from url=(0060)file:///C:/Users/User/Downloads/rebeccas-coffee_3.html#about -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rebecca's Coffee Shop — Enniskillen</title>
+<link href="./Rebecca&#39;s Coffee Shop — Enniskillen index_files/css2" rel="stylesheet">
+<style>
+:root {
+  --ink: #1c1008;
+  --warm: #faf5ee;
+  --cream: #f2e9d8;
+  --rust: #b85c30;
+  --gold: #c9923a;
+  --sand: #d9c4a0;
+  --muted: #7a6048;
+  --panel: #261708;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--warm); color: var(--ink); font-family: 'Outfit', sans-serif; overflow-x: hidden; }
+
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1rem 2.5rem;
+  background: rgba(250,245,238,0.93);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(201,146,58,0.2);
+}
+.nav-brand { display: flex; align-items: center; gap: 0.75rem; }
+.nav-logo-img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); }
+.nav-name { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-style: italic; font-weight: 600; color: var(--rust); }
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a { font-size: 0.78rem; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); text-decoration: none; transition: color 0.2s; }
+.nav-links a:hover { color: var(--rust); }
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+.hamburger span { display: block; width: 22px; height: 2px; background: var(--ink); }
+
+.hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; padding-top: 64px; }
+.hero-left {
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 5rem 4rem 5rem 5rem;
+  background: var(--panel); position: relative; overflow: hidden;
+}
+.hero-left::after {
+  content: ''; position: absolute; bottom: -80px; right: -80px;
+  width: 280px; height: 280px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(201,146,58,0.12), transparent 70%);
+}
+.hero-tag { font-size: 0.72rem; font-weight: 400; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.8rem; }
+.hero-h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(3.2rem, 5.5vw, 5.5rem); font-weight: 400; line-height: 1.05; color: var(--warm); }
+.hero-h1 em { font-style: italic; color: var(--gold); }
+.hero-desc { margin-top: 1.8rem; font-size: 0.97rem; line-height: 1.8; color: var(--sand); max-width: 360px; }
+.hero-btns { margin-top: 2.8rem; display: flex; gap: 1rem; flex-wrap: wrap; }
+.btn { font-size: 0.78rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; display: inline-block; padding: 0.85rem 2rem; transition: all 0.25s; cursor: pointer; border: none; }
+.btn-gold { background: var(--gold); color: var(--panel); }
+.btn-gold:hover { background: var(--rust); color: #fff; transform: translateY(-2px); }
+.btn-outline { background: transparent; color: var(--sand); border: 1px solid rgba(217,196,160,0.35); }
+.btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+.hero-right { position: relative; overflow: hidden; display: grid; grid-template-rows: 1fr 1fr; grid-template-columns: 1fr 1fr; gap: 3px; }
+.hero-photo { overflow: hidden; }
+.hero-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; display: block; }
+.hero-photo:hover img { transform: scale(1.06); }
+.hero-photo:first-child { grid-row: span 2; }
+
+.strip { background: var(--rust); overflow: hidden; padding: 0.8rem 0; }
+.strip-inner { display: inline-block; animation: scroll 20s linear infinite; white-space: nowrap; }
+.strip-inner span { font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(250,245,238,0.9); margin: 0 2rem; }
+@keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+.section { padding: 7rem 5rem; }
+.eyebrow { font-size: 0.7rem; font-weight: 400; letter-spacing: 0.25em; text-transform: uppercase; color: var(--rust); display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1rem; }
+.eyebrow::before { content: ''; width: 22px; height: 1px; background: var(--rust); flex-shrink: 0; }
+.section-h { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 400; line-height: 1.15; color: var(--ink); }
+.section-h em { font-style: italic; color: var(--rust); }
+.prose { font-size: 0.98rem; line-height: 1.85; color: var(--muted); max-width: 520px; }
+
+.gallery-grid { display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: 260px 180px; gap: 6px; margin-top: 3rem; }
+.gitem { overflow: hidden; position: relative; cursor: pointer; }
+.gitem img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; display: block; }
+.gitem:hover img { transform: scale(1.08); }
+.gitem:nth-child(1) { grid-column: span 2; }
+.gitem:nth-child(5) { grid-column: span 2; }
+.gitem:nth-child(7) { grid-column: span 2; }
+.gitem-label { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(28,16,8,0.7)); padding: 1.5rem 1rem 0.7rem; font-family: 'Cormorant Garamond', serif; font-size: 1rem; font-style: italic; color: #fff; opacity: 0; transform: translateY(6px); transition: all 0.3s; }
+.gitem:hover .gitem-label { opacity: 1; transform: translateY(0); }
+
+.menu-section { background: var(--panel); }
+.menu-section .eyebrow { color: var(--gold); }
+.menu-section .eyebrow::before { background: var(--gold); }
+.menu-section .section-h { color: var(--warm); }
+.menu-section .section-h em { color: var(--gold); }
+.menu-tabs { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 2.5rem; margin-bottom: 3rem; }
+.menu-tab { font-size: 0.75rem; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sand); background: transparent; border: 1px solid rgba(217,196,160,0.2); padding: 0.55rem 1.3rem; cursor: pointer; transition: all 0.22s; }
+.menu-tab.active, .menu-tab:hover { background: var(--rust); border-color: var(--rust); color: #fff; }
+.menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1px; }
+.menu-card { background: rgba(255,255,255,0.04); padding: 1.6rem 1.8rem; border-top: 1px solid rgba(217,196,160,0.1); transition: background 0.2s; position: relative; }
+.menu-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--gold); transform: scaleY(0); transform-origin: bottom; transition: transform 0.3s; }
+.menu-card:hover { background: rgba(201,146,58,0.07); }
+.menu-card:hover::before { transform: scaleY(1); }
+.menu-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; }
+.menu-name { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; color: var(--cream); font-weight: 500; line-height: 1.3; }
+.menu-price { font-size: 0.88rem; color: var(--gold); flex-shrink: 0; margin-top: 0.1rem; }
+.menu-desc { font-size: 0.82rem; line-height: 1.6; color: var(--sand); margin-top: 0.4rem; font-style: italic; }
+
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+.about-imgs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.about-img-a { overflow: hidden; aspect-ratio: 3/4; }
+.about-img-a img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.about-img-a:first-child { margin-top: 2.5rem; }
+.stats { display: flex; gap: 2.5rem; margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--cream); }
+.stat-n { font-family: 'Cormorant Garamond', serif; font-size: 2.8rem; font-style: italic; color: var(--rust); line-height: 1; }
+.stat-l { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-top: 0.3rem; }
+
+.visit-grid { display: grid; grid-template-columns: 1fr 1fr; }
+.visit-map { min-height: 450px; position: relative; overflow: hidden; }
+.visit-map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
+.visit-info { background: var(--panel); padding: 5rem 4rem; }
+.visit-info .eyebrow { color: var(--gold); }
+.visit-info .eyebrow::before { background: var(--gold); }
+.visit-info .section-h { color: var(--warm); margin-bottom: 2.5rem; }
+.hours-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 2rem; }
+.hours-card { border-top: 1px solid rgba(217,196,160,0.2); padding-top: 1rem; }
+.hours-label { font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.4rem; }
+.hours-val { font-size: 0.92rem; line-height: 1.65; color: var(--sand); }
+.hours-val strong { display: block; color: var(--cream); font-weight: 400; font-size: 0.85rem; margin-bottom: 0.1rem; }
+
+footer { background: var(--ink); padding: 2.5rem 5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+.footer-brand { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-style: italic; color: var(--gold); }
+.footer-mid { font-size: 0.75rem; letter-spacing: 0.08em; color: var(--muted); text-align: center; }
+.footer-links { display: flex; gap: 1.5rem; }
+.footer-links a { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+.footer-links a:hover { color: var(--gold); }
+
+.reviews-section { background: var(--cream); }
+.reviews-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.review-card { background: var(--warm); padding: 2.2rem 2.4rem; border-top: 3px solid var(--gold); }
+.review-card--featured { background: var(--panel); border-top-color: var(--rust); }
+.review-card--featured .review-text { color: var(--sand); }
+.review-card--featured .review-name { color: var(--cream); }
+.review-card--featured .review-meta { color: var(--muted); }
+.review-stars { font-size: 1.1rem; color: var(--gold); letter-spacing: 0.05em; margin-bottom: 1rem; }
+.review-text { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; line-height: 1.7; color: var(--ink); font-style: italic; }
+.review-scores { display: flex; gap: 1rem; margin-top: 1rem; flex-wrap: wrap; }
+.review-scores span { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--rust); background: rgba(184,92,48,0.1); padding: 0.25rem 0.7rem; }
+.review-author { display: flex; align-items: center; gap: 1rem; margin-top: 1.8rem; padding-top: 1.5rem; border-top: 1px solid rgba(201,146,58,0.2); }
+.review-avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--gold); display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 500; color: var(--panel); flex-shrink: 0; }
+.review-name { font-size: 0.9rem; font-weight: 500; color: var(--ink); }
+.review-meta { font-size: 0.72rem; color: var(--muted); margin-top: 0.2rem; }
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.in { opacity: 1; transform: translateY(0); }
+
+
+@media (max-width: 900px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .nav-links.open { display: flex; flex-direction: column; position: fixed; top: 64px; left: 0; right: 0; bottom: 0; background: var(--warm); align-items: center; justify-content: center; gap: 2rem; z-index: 199; }
+  .nav-links.open a { font-size: 1.1rem; }
+  .hero { grid-template-columns: 1fr; }
+  .hero-left { padding: 3rem 1.5rem; }
+  .hero-right { height: 240px; grid-template-rows: 1fr; grid-template-columns: repeat(3,1fr); }
+  .hero-photo:first-child { grid-row: auto; }
+  .section { padding: 4rem 1.5rem; }
+  .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+  .gitem { height: 180px; }
+  .gitem:nth-child(1), .gitem:nth-child(5), .gitem:nth-child(7) { grid-column: span 1; }
+  .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .visit-grid { grid-template-columns: 1fr; }
+  .visit-map { min-height: 280px; }
+  .visit-info { padding: 3rem 1.5rem; }
+  footer { flex-direction: column; text-align: center; padding: 2rem 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">
+    <img class="nav-logo-img" src="./Rebecca&#39;s Coffee Shop — Enniskillen index_files/food8.png" alt="Rebecca&#39;s">
+    <span class="nav-name">Rebecca's</span>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="file:///C:/Users/User/Downloads/rebeccas-coffee_3.html#gallery" onclick="document.getElementById(&#39;navLinks&#39;).classList.remove(&#39;open&#39;)">Gallery</a></li>
+    <li><a href="file:///C:/Users/User/Downloads/rebeccas-coffee_3.html#menu" onclick="document.getElementById(&#39;navLinks&#39;).classList.remove(&#39;open&#39;)">Menu</a></li>
+    <li><a href="file:///C:/Users/User/Downloads/rebeccas-coffee_3.html#about" onclick="document.getElementById(&#39;navLinks&#39;).classList.remove(&#39;open&#39;)">About</a></li>
+    <li><a href="file:///C:/Users/User/Downloads/rebeccas-coffee_3.html#visit" onclick="document.getElementById(&#39;navLinks&#39;).classList.remove(&#39;open&#39;)">Visit</a></li>
+  </ul>
+  <div class="hamburger" id="ham" onclick="document.getElementById(&#39;navLinks&#39;).classList.toggle(&#39;open&#39;)">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Coffee Shop · Enniskillen, Co. Fermanagh</div>
+    <h1 class="hero-h1">Baked fresh.<br>Brewed with<br><em>love.</em></h1>
+    <p class="hero-desc">A cosy corner of Enniskillen where everything is made from scratch, every morning. Proper coffee, home bakes, and a warm welcome — that's Rebecca's.</p>
+    <div class="hero-btns">
+      <a href="file:///C:/Users/User/Downloads/rebeccas-coffee_3.html#menu" class="btn btn-gold">See our menu</a>
+      <a href="file:///C:/Users/User/Downloads/rebeccas-coffee_3.html#visit" class="btn btn-outline">Find us</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-photo"><img src="./Rebecca&#39;s Coffee Shop — Enniskillen index_files/food9.png" alt="Saturday bakes display"></div>
+    <div class="hero-photo"><img src="./Rebecca&#39;s Coffee Shop — Enniskillen index_files/food1.png" alt="Strawberry chocolate pancakes"></div>
+    <div class="hero-photo"><img src="./Rebecca&#39;s Coffee Shop — Enniskillen index_files/food8.png" alt="Chocolate gold cake"></div>
+    <div class="hero-photo"><img src="./Rebecca&#39;s Coffee Shop — Enniskillen index_files/food5.png" alt="Granola yoghurt pots"></div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="strip-inner">
+    <span>Home Baking</span><span>·</span><span>Specialty Coffee</span><span>·</span><span>Full Breakfast</span><span>·</span><span>Freshly Made Soups</span><span>·</span><span>Enniskillen's Favourite</span><span>·</span><span>Eat In or Takeaway</span><span>·</span>
+    <span>Home Baking</span><span>·</span><span>Specialty Coffee</span><span>·</span><span>Full Breakfast</span><span>·</span><span>Freshly Made Soups</span><span>·</span><span>Enniskillen's Favourite</span><span>·</span><span>Eat In or Takeaway</span><span>·</span>
+  </div>
+</div>
+
+<section class="section" id="gallery">
+  <div class="reveal in">
+    <div class="eyebrow">From Our Kitchen</div>
+    <h2 class="section-h">Made here, <em>every day</em></h2>
+  </div>
+  <div class="gallery-grid reveal in">
+    <div class="gitem"><img src="./Rebecca&#39;s Coffee Shop — Enniskillen index_files/food1.png" alt="Strawberry &amp; Nutella Pancakes"><div class="gitem-label">Strawberry &amp; Nutella Pancakes</div></div>
+    <div class="gitem"><img src="./Rebecca&#39;s Coffee Shop — Enniskillen index_files/food2.png" alt="Classic Crepes &amp; Lemon"><div class="gitem-label">Classic Crepes &amp; Lemon</div></div>
+    <div class="gitem"><img src="./Rebecca&#39;s Coffee Shop — Enniskillen index_files/food3.png" alt="Fluffy Pancakes"><div class="gitem-label">Fluffy Pancakes</div></div>
+    <div class="gitem"><img src="./Rebecca&#39;s Coffee Shop — Enniskillen index_files/food4.png" alt="Lotus Biscoff Cookies"><div class="gitem-label">Lotus Biscoff Cookies</div></div>
+    <div class="gitem"><img src="./Rebecca&#39;s Coffee Shop — Enniskillen index_files/food9.png" alt="Saturday Treats"><div class="gitem-label">Saturday Treats</div></div>
+    <div class="gitem"><img src="./Rebecca&#39;s Coffee Shop — Enniskillen index_files/food5.png" alt="Granola &amp; Berry Pots"><div class="gitem-label">Granola &amp; Berry Pots</div></div>
+    <div class="gitem"><img src="./Rebecca&#39;s Coffee Shop — Enniskillen index_files/food6.png" alt="Celebration Cake"><div class="gitem-label">Celebration Cake</div></div>
+    <div class="gitem"><img src="./Rebecca&#39;s Coffee Shop — Enniskillen index_files/food7.png" alt="Festive Cupcakes"><div class="gitem-label">Festive Cupcakes</div></div>
+    <div class="gitem"><img src="./Rebecca&#39;s Coffee Shop — Enniskillen index_files/food8.png" alt="Chocolate Gold Cake"><div class="gitem-label">Chocolate &amp; Gold Cake</div></div>
+  </div>
+</section>
+
+<section class="section menu-section" id="menu">
+  <div class="reveal in">
+    <div class="eyebrow">What We Serve</div>
+    <h2 class="section-h">The <em>Menu</em></h2>
+  </div>
+  <div class="menu-tabs">
+    <button class="menu-tab active" onclick="showMenu(&#39;breakfast&#39;,this)">Breakfast</button>
+    <button class="menu-tab" onclick="showMenu(&#39;sourdough&#39;,this)">Sourdough Specials</button>
+    <button class="menu-tab" onclick="showMenu(&#39;sandwiches&#39;,this)">Sandwiches &amp; Wraps</button>
+    <button class="menu-tab" onclick="showMenu(&#39;soups&#39;,this)">Soups &amp; Mains</button>
+    <button class="menu-tab" onclick="showMenu(&#39;salads&#39;,this)">Salads</button>
+    <button class="menu-tab" onclick="showMenu(&#39;sweet&#39;,this)">Sweet Treats</button>
+    <button class="menu-tab" onclick="showMenu(&#39;drinks&#39;,this)">Drinks</button>
+  </div>
+  <div class="menu-grid" id="menuGrid" style="opacity: 1; transition: opacity 0.35s;">
+      <div class="menu-card">
+        <div class="menu-row">
+          <div class="menu-name">Large Fry</div>
+          
+        </div>
+        <div class="menu-desc">2 bacon, 2 sausages, beans, mushrooms, tomato, 2 eggs, potato bread, soda bread, 2 slices of toast</div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-row">
+          <div class="menu-name">Mini Fry</div>
+          
+        </div>
+        <div class="menu-desc">1 bacon, 1 sausage, 1 egg, beans, potato bread, 1 slice of toast</div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-row">
+          <div class="menu-name">Breakfast Bap</div>
+          
+        </div>
+        <div class="menu-desc">With bacon, egg &amp; sausage</div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-row">
+          <div class="menu-name">Filled Soda Toasted</div>
+          
+        </div>
+        <div class="menu-desc">With bacon, egg &amp; sausage</div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-row">
+          <div class="menu-name">Toasted Soda, Bacon &amp; Egg</div>
+          
+        </div>
+        
+      </div>
+      <div class="menu-card">
+        <div class="menu-row">
+          <div class="menu-name">Poached or Scrambled Eggs on Toast</div>
+          
+        </div>
+        <div class="menu-desc">Add bacon for £1.00 extra</div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-row">
+          <div class="menu-name">Bacon &amp; Toast</div>
+          
+        </div>
+        
+      </div>
+      <div class="menu-card">
+        <div class="menu-row">
+          <div class="menu-name">Poached Egg, Avocado &amp; Toast</div>
+          
+        </div>
+        
+      </div>
+      <div class="menu-card">
+        <div class="menu-row">
+          <div class="menu-name">Bacon, Eggs &amp; Toast</div>
+          
+        </div>
+        
+      </div>
+      <div class="menu-card">
+        <div class="menu-row">
+          <div class="menu-name">Sausage, Eggs &amp; Toast</div>
+          
+        </div>
+        
+      </div>
+      <div class="menu-card">
+        <div class="menu-row">
+          <div class="menu-name">Beans, Cheese &amp; Toast</div>
+          
+        </div>
+        
+      </div>
+      <div class="menu-card">
+        <div class="menu-row">
+          <div class="menu-name">Toasted Bagel with Cream Cheese &amp; Bacon</div>
+          
+        </div>
+        
+      </div>
+      <div class="menu-card">
+        <div class="menu-row">
+          <div class="menu-name">Toasted Bagel with Scrambled Egg</div>
+          
+        </div>
+        
+      </div>
+      <div class="menu-card">
+        <div class="menu-row">
+          <div class="menu-name">Smoked Salmon, Scrambled Egg &amp; Bacon</div>
+          
+        </div>
+        
+      </div>
+      <div class="menu-card">
+        <div class="menu-row">
+          <div class="menu-name">Smoked Salmon, Poached Egg, Avocado &amp; Toast</div>
+          
+        </div>
+        
+      </div>
+      <div class="menu-card">
+        <div class="menu-row">
+          <div class="menu-name">Scrambled Egg, Tomato &amp; Toast</div>
+          
+        </div>
+        
+      </div>
+      <div class="menu-card">
+        <div class="menu-row">
+          <div class="menu-name">Sausage, Bacon, Egg, Grilled Tomato, Beans &amp; Toast</div>
+          
+        </div>
+        <div class="menu-desc">The full works</div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-row">
+          <div class="menu-name">Porridge</div>
+          
+        </div>
+        <div class="menu-desc">Add honey +20p · Add banana +70p</div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-row">
+          <div class="menu-name">Pancakes or Waffles</div>
+          
+        </div>
+        <div class="menu-desc">With bacon &amp; maple syrup</div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-row">
+          <div class="menu-name">Croissant with Ham &amp; Cheese</div>
+          
+        </div>
+        
+      </div>
+      <div class="menu-card">
+        <div class="menu-row">
+          <div class="menu-name">Croissant or Pancake, Toasted</div>
+          
+        </div>
+        <div class="menu-desc">With butter &amp; jam</div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-row">
+          <div class="menu-name">Bacon Bagel with Cream Cheese</div>
+          
+        </div>
+        
+      </div>
+      <div class="menu-card">
+        <div class="menu-row">
+          <div class="menu-name">Bagel Toasted with Butter &amp; Jam</div>
+          
+        </div>
+        
+      </div>
+      <div class="menu-card">
+        <div class="menu-row">
+          <div class="menu-name">Beans on Toast</div>
+          
+        </div>
+        
+      </div></div>
+</section>
+
+<section class="section" id="about">
+  <div class="about-grid">
+    <div class="about-imgs reveal in">
+      <div class="about-img-a"><img src="./Rebecca&#39;s Coffee Shop — Enniskillen index_files/food9.png" alt="Bakes on display"></div>
+      <div class="about-img-a"><img src="./Rebecca&#39;s Coffee Shop — Enniskillen index_files/food5.png" alt="Granola pots by the window"></div>
+    </div>
+    <div class="about-text reveal in">
+      <div class="eyebrow">Our Story</div>
+      <h2 class="section-h">A little café with<br>a <em>big heart</em></h2>
+      <p class="prose" style="margin-top:1.5rem">Rebecca's is a proper independent coffee shop tucked into the heart of Enniskillen. Everything here is made with care — the bakes come out of the oven fresh each morning, the soups are made daily, and the coffee is pulled properly.</p>
+      <p class="prose" style="margin-top:1rem">It's the kind of place where you come for a coffee and end up staying for the afternoon. Dog friendly, Wi-Fi ready, and full of people who genuinely care what goes on your plate.</p>
+      <div class="stats">
+        <div><div class="stat-n">100%</div><div class="stat-l">Made in-house</div></div>
+        <div><div class="stat-n">Daily</div><div class="stat-l">Fresh bakes</div></div>
+        <div><div class="stat-n">♡</div><div class="stat-l">Family-run</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="visit-grid">
+    <div class="visit-map">
+      <iframe src="./Rebecca&#39;s Coffee Shop — Enniskillen index_files/embed.html" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+    <div class="visit-info">
+      <div class="eyebrow">Plan Your Visit</div>
+      <h2 class="section-h">Come <em>find us</em></h2>
+      <div class="hours-grid">
+        <div class="hours-card">
+          <div class="hours-label">📍 Where</div>
+          <div class="hours-val"><strong>Rebecca's Coffee Shop</strong>The Butter Market<br>Down St, Enniskillen<br>BT74 7DU</div>
+        </div>
+        <div class="hours-card">
+          <div class="hours-label">🕐 Opening Hours</div>
+          <div class="hours-val"><strong>Monday – Saturday</strong>8:30am – 5:00pm<strong style="margin-top:0.5rem">Sunday</strong>Closed</div>
+        </div>
+        <div class="hours-card">
+          <div class="hours-label">📞 Contact</div>
+          <div class="hours-val"><strong>Phone</strong>028 6632 9376<strong style="margin-top:0.5rem">Email</strong>hello@rebeccascoffee.com</div>
+        </div>
+        <div class="hours-card">
+          <div class="hours-label">✨ Good to Know</div>
+          <div class="hours-val">Dog friendly<br>Free Wi-Fi<br>Takeaway available<br>Allergen menu on request</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section reviews-section">
+  <div class="reveal" style="text-align:center;margin-bottom:3rem">
+    <div class="eyebrow" style="justify-content:center">What People Say</div>
+    <h2 class="section-h">Loved by <em>Enniskillen</em></h2>
+  </div>
+  <div class="reviews-grid reveal">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"What a beautiful spot to have a coffee, absolutely gorgeous. Looking forward to coming back."</p>
+      <div class="review-scores">
+        <span>Food 5/5</span><span>Service 5/5</span><span>Atmosphere 5/5</span>
+      </div>
+      <div class="review-author">
+        <div class="review-avatar">LM</div>
+        <div>
+          <div class="review-name">Lisa Moth</div>
+          <div class="review-meta">Google Review · 2 months ago · Group of 3–4</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card review-card--featured">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Great clean spacious café in centre of Enniskillen town in picturesque walled former Buttermarket. Traditional breakfast served until 12.30pm. Very good porridge, coffee good quality, homemade scones with jam and cream very good. Staff very pleasant and quick to recommend local attractions. My favourite Enniskillen spot in the morning!"</p>
+      <div class="review-author" style="margin-top:1.5rem">
+        <div class="review-avatar" style="background:var(--rust)">FK</div>
+        <div>
+          <div class="review-name">Finbarr Keaveney</div>
+          <div class="review-meta">Local Guide · 100 reviews · Google Review</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand">Rebecca's</div>
+  <div class="footer-mid">© 2025 Rebecca's Coffee Shop, Enniskillen. All rights reserved.</div>
+  <div class="footer-links"><a href="file:///C:/Users/User/Downloads/rebeccas-coffee_3.html#">Instagram</a><a href="file:///C:/Users/User/Downloads/rebeccas-coffee_3.html#">Facebook</a></div>
+</footer>
+
+<script>
+const menus = {
+  breakfast: [
+    {name:'Large Fry',price:'',desc:'2 bacon, 2 sausages, beans, mushrooms, tomato, 2 eggs, potato bread, soda bread, 2 slices of toast'},
+    {name:'Mini Fry',price:'',desc:'1 bacon, 1 sausage, 1 egg, beans, potato bread, 1 slice of toast'},
+    {name:'Breakfast Bap',price:'',desc:'With bacon, egg & sausage'},
+    {name:'Filled Soda Toasted',price:'',desc:'With bacon, egg & sausage'},
+    {name:'Toasted Soda, Bacon & Egg',price:'',desc:''},
+    {name:'Poached or Scrambled Eggs on Toast',price:'',desc:'Add bacon for £1.00 extra'},
+    {name:'Bacon & Toast',price:'',desc:''},
+    {name:'Poached Egg, Avocado & Toast',price:'',desc:''},
+    {name:'Bacon, Eggs & Toast',price:'',desc:''},
+    {name:'Sausage, Eggs & Toast',price:'',desc:''},
+    {name:'Beans, Cheese & Toast',price:'',desc:''},
+    {name:'Toasted Bagel with Cream Cheese & Bacon',price:'',desc:''},
+    {name:'Toasted Bagel with Scrambled Egg',price:'',desc:''},
+    {name:'Smoked Salmon, Scrambled Egg & Bacon',price:'',desc:''},
+    {name:'Smoked Salmon, Poached Egg, Avocado & Toast',price:'',desc:''},
+    {name:'Scrambled Egg, Tomato & Toast',price:'',desc:''},
+    {name:'Sausage, Bacon, Egg, Grilled Tomato, Beans & Toast',price:'',desc:'The full works'},
+    {name:'Porridge',price:'',desc:'Add honey +20p · Add banana +70p'},
+    {name:'Pancakes or Waffles',price:'',desc:'With bacon & maple syrup'},
+    {name:'Croissant with Ham & Cheese',price:'',desc:''},
+    {name:'Croissant or Pancake, Toasted',price:'',desc:'With butter & jam'},
+    {name:'Bacon Bagel with Cream Cheese',price:'',desc:''},
+    {name:'Bagel Toasted with Butter & Jam',price:'',desc:''},
+    {name:'Beans on Toast',price:'',desc:''},
+  ],
+  sourdough: [
+    {name:'Poached Egg & Avocado on Sourdough',price:'£7.95',desc:''},
+    {name:'Streaky Bacon & Avocado on Sourdough',price:'£7.95',desc:''},
+    {name:'Smoked Salmon & Scrambled Egg on Sourdough',price:'£8.80',desc:''},
+    {name:'Poached Egg, Avocado & Bacon on Sourdough',price:'£9.25',desc:''},
+    {name:'Bacon, Brie & Cranberry on Sourdough',price:'£8.80',desc:''},
+    {name:'Tuna Melt Sourdough',price:'£8.80',desc:''},
+    {name:'Veggie Sourdough',price:'£8.20',desc:''},
+    {name:'Halloumi, Sunblushed Tomato & Red Pesto Sourdough',price:'£8.80',desc:''},
+    {name:'Chicken Red Pesto & Cheese Ciabatta',price:'£8.80',desc:''},
+    {name:'Chicken Sunblushed Tomato & Pesto',price:'£8.80',desc:''},
+    {name:'Xmas Panini, Wrap or Sourdough',price:'£9.80',desc:'Seasonal special'},
+    {name:'Cuppa Soup & Sourdough Toastie Special',price:'£9.95',desc:''},
+    {name:'Extra Topping',price:'£1.00',desc:''},
+  ],
+  sandwiches: [
+    {name:'Club Ciabatta',price:'',desc:''},
+    {name:'Bacon, Brie & Cranberry Wrap',price:'',desc:''},
+    {name:'Chicken, Bacon, Brie & Cranberry Toastie',price:'',desc:''},
+    {name:'Veg Red Pesto & Cheese Ciabatta',price:'',desc:''},
+    {name:'Veg Sunblushed Tomato Pesto Wrap',price:'',desc:''},
+    {name:'Chicken Sunblushed Tomato Pesto Wrap',price:'',desc:''},
+    {name:'BBQ Chicken, Bacon & Cheese Panini',price:'',desc:''},
+    {name:'Chilli Chicken & Avocado Wrap',price:'£8.80',desc:''},
+    {name:'Toasties',price:'',desc:'Served with crisps'},
+    {name:'Paninis',price:'',desc:'Chicken tikka, chilli chicken, chicken mayo, cheese, onion, tomatoes, lettuce, bacon, chicken salad, tuna, sweetcorn, ham'},
+    {name:'Selection of Sandwiches',price:'',desc:'See display — chicken tikka, chilli chicken, chicken mayo, cheese, onion, tomatoes, lettuce, bacon, tuna, sweetcorn, ham'},
+    {name:'Filled Jacket Potato',price:'',desc:'Served with side salad & 2 fillings of your choice'},
+  ],
+  soups: [
+    {name:'Vegetable Soup & Roll',price:'£5.85',desc:'With homemade wheaten bread'},
+    {name:'Tomato & Basil Soup & Roll',price:'£5.85',desc:''},
+    {name:'Seafood Chowder & Roll',price:'£7.95',desc:''},
+    {name:'Chicken Pasta & Garlic Bread',price:'£9.95',desc:''},
+    {name:'Quiche with Salad',price:'£10.45',desc:''},
+    {name:'Lasagne with Salad',price:'£10.45',desc:''},
+    {name:'Shepherds Pie',price:'',desc:''},
+    {name:'Soup & Sandwich Combo',price:'',desc:''},
+    {name:'Soup & Toastie Combo',price:'',desc:''},
+    {name:'Soup & Panini Combo',price:'',desc:'2 fillings'},
+  ],
+  salads: [
+    {name:'Chicken, Bacon Caesar Salad',price:'',desc:'With garlic bread'},
+    {name:'Prawn & Avocado Salad',price:'',desc:'With garlic bread'},
+    {name:'Greek Salad',price:'',desc:'With garlic bread'},
+    {name:'Tuna, Egg & Avocado Salad',price:'',desc:'With garlic bread'},
+  ],
+  sweet: [
+    {name:'Scones',price:'',desc:'See display'},
+    {name:'Traybakes',price:'',desc:'See display'},
+    {name:'Muffins',price:'',desc:'See display'},
+    {name:'Muffin Deluxe',price:'',desc:'Served warm with cream'},
+    {name:'Chocolate or Coffee Gateau',price:'',desc:'Homemade'},
+    {name:'Homemade Tart',price:'',desc:'Served warm with cream — see display'},
+    {name:'Homemade Apple Puffs',price:'',desc:''},
+    {name:'Waffle',price:'',desc:'Served warm with ice cream & chocolate sauce'},
+    {name:'Lotus Biscoff Cookies',price:'',desc:'Baked in-house'},
+    {name:'Granola & Berry Pot',price:'',desc:'With yoghurt & chia seeds'},
+  ],
+  drinks: [
+    {name:'Americano',price:'',desc:''},
+    {name:'Flat White',price:'',desc:''},
+    {name:'Latte',price:'',desc:''},
+    {name:'Cappuccino',price:'',desc:''},
+    {name:'Espresso',price:'',desc:''},
+    {name:'Filter Coffee',price:'',desc:''},
+    {name:'Decaf Coffee',price:'',desc:''},
+    {name:'Hot Chocolate',price:'',desc:'Served with cream & marshmallows'},
+    {name:'Tea',price:'',desc:''},
+    {name:'Herbal Tea',price:'',desc:''},
+    {name:'Decaf Tea',price:'',desc:''},
+    {name:'Glass of Milk',price:'',desc:''},
+    {name:'Coke / Diet Coke',price:'',desc:''},
+    {name:'Fanta Orange / Sprite',price:'',desc:''},
+    {name:'Lucozade',price:'',desc:''},
+    {name:'Bottled Water',price:'',desc:''},
+    {name:'Pure Orange Juice',price:'',desc:''},
+    {name:'Iced Tea',price:'',desc:''},
+  ],
+};
+
+function showMenu(key, btn) {
+  document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  const grid = document.getElementById('menuGrid');
+  grid.style.opacity = '0';
+  setTimeout(() => {
+    grid.innerHTML = menus[key].map(item => `
+      <div class="menu-card">
+        <div class="menu-row">
+          <div class="menu-name">${item.name}</div>
+          ${item.price ? `<div class="menu-price">${item.price}</div>` : ''}
+        </div>
+        ${item.desc ? `<div class="menu-desc">${item.desc}</div>` : ''}
+      </div>`).join('');
+    grid.style.transition = 'opacity 0.35s';
+    grid.style.opacity = '1';
+  }, 180);
+}
+showMenu('breakfast', document.querySelector('.menu-tab'));
+
+const obs = new IntersectionObserver(entries => {
+  entries.forEach((e,i) => {
+    if (e.isIntersecting) { setTimeout(() => e.target.classList.add('in'), i*100); obs.unobserve(e.target); }
+  });
+}, {threshold: 0.1});
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+
+
+</body></html>
